@@ -1,0 +1,229 @@
+scalar Upload
+scalar DateTime
+scalar BigDecimal
+
+type User {
+    id: ID!
+    email: String!
+    username: String!
+    fullName: String
+    profileImageUrl: String
+    isActive: Boolean!
+    emailVerified: Boolean!
+    createdAt: DateTime!
+    albums: [Album!]
+    photos: [Photo!]
+}
+
+type Album {
+    id: ID!
+    title: String!
+    description: String
+    isPublic: Boolean!
+    coverPhotoUrl: String
+    createdAt: DateTime!
+    updatedAt: DateTime!
+    user: User!
+    photos: [Photo!]
+    members: [AlbumMember!]
+    photoCount: Int!
+}
+
+type Photo {
+    id: ID!
+    filename: String!
+    originalFilename: String!
+    filePath: String!
+    fileSize: String!
+    mimeType: String!
+    width: Int
+    height: Int
+    
+    # EXIF metadata
+    takenAt: DateTime
+    cameraMake: String
+    cameraModel: String
+    lensInfo: String
+    isoSpeed: Int
+    aperture: BigDecimal
+    shutterSpeed: String
+    focalLength: BigDecimal
+    
+    # Location data
+    latitude: BigDecimal
+    longitude: BigDecimal
+    altitude: BigDecimal
+    locationAddress: String
+    
+    # User content
+    title: String
+    description: String
+    tags: [String!]
+    
+    createdAt: DateTime!
+    updatedAt: DateTime!
+    album: Album!
+    user: User!
+    comments: [Comment!]
+    hasLocation: Boolean!
+}
+
+type Comment {
+    id: ID!
+    content: String!
+    createdAt: DateTime!
+    updatedAt: DateTime!
+    photo: Photo!
+    user: User!
+}
+
+type AlbumMember {
+    id: ID!
+    role: Role!
+    joinedAt: DateTime!
+    album: Album!
+    user: User!
+    invitedBy: User
+}
+
+enum Role {
+    OWNER
+    EDITOR
+    VIEWER
+}
+
+# Auth Types
+type AuthPayload {
+    token: String!
+    refreshToken: String!
+    user: User!
+}
+
+type PhotoUploadResult {
+    photo: Photo!
+    success: Boolean!
+    message: String
+}
+
+# Input Types
+input PhotoMetadataInput {
+    title: String
+    description: String
+    takenAt: DateTime
+    latitude: BigDecimal
+    longitude: BigDecimal
+    locationAddress: String
+}
+
+input RegisterInput {
+    email: String!
+    username: String!
+    password: String!
+    fullName: String
+}
+
+input LoginInput {
+    emailOrUsername: String!
+    password: String!
+}
+
+input CreateAlbumInput {
+    title: String!
+    description: String
+    isPublic: Boolean = false
+}
+
+input UpdateAlbumInput {
+    title: String
+    description: String
+    isPublic: Boolean
+}
+
+input UpdatePhotoInput {
+    title: String
+    description: String
+    tags: [String!]
+}
+
+input PhotoFilterInput {
+    albumId: ID
+    userId: ID
+    startDate: DateTime
+    endDate: DateTime
+    hasLocation: Boolean
+    tags: [String!]
+}
+
+input InviteMemberInput {
+    albumId: ID!
+    userEmail: String!
+    role: Role = VIEWER
+}
+
+input CreateCommentInput {
+  content: String!
+  photoId: ID!
+}
+
+# Queries
+type Query {
+    # User queries
+    me: User
+    user(id: ID!): User
+    
+    # Album queries
+    albums(userId: ID): [Album!]!
+    album(id: ID!): Album
+    publicAlbums(limit: Int = 10, offset: Int = 0): [Album!]!
+    myAlbums: [Album!]!
+    sharedAlbums: [Album!]!
+    
+    # Photo queries
+    photos(filter: PhotoFilterInput, limit: Int = 20, offset: Int = 0): [Photo!]!
+    photo(id: ID!): Photo
+    photosByAlbum(albumId: ID!): [Photo!]!
+    photosByDate(userId: ID!, date: DateTime!): [Photo!]!
+    photosWithLocation(userId: ID!): [Photo!]!
+    recentPhotos(userId: ID!, days: Int = 30): [Photo!]!
+    userPhotos: [Photo!]!
+    photoComments(photoId: ID!): [Comment!]!
+    
+    # Comment queries
+    comments(photoId: ID!): [Comment!]!
+}
+
+# Mutations
+type Mutation {
+    # Auth mutations
+    register(input: RegisterInput!): AuthPayload!
+    login(input: LoginInput!): AuthPayload!
+    refreshToken(refreshToken: String!): AuthPayload!
+    
+    # Album mutations
+    createAlbum(input: CreateAlbumInput!): Album!
+    updateAlbum(id: ID!, input: UpdateAlbumInput!): Album!
+    deleteAlbum(id: ID!): Boolean!
+    
+    # Photo mutations
+    uploadPhoto(file: Upload!, albumId: ID!, metadata: PhotoMetadataInput): PhotoUploadResult!
+    updatePhoto(id: ID!, input: UpdatePhotoInput!): Photo!
+    deletePhoto(id: ID!): Boolean!
+    
+    # Comment mutations
+    addComment(photoId: ID!, content: String!): Comment!
+    updateComment(id: ID!, content: String!): Comment!
+    deleteComment(id: ID!): Boolean!
+    createComment(input: CreateCommentInput!): Comment!
+    
+    # Sharing mutations
+    inviteMember(input: InviteMemberInput!): AlbumMember!
+    removeMember(albumId: ID!, userId: ID!): Boolean!
+    updateMemberRole(albumId: ID!, userId: ID!, role: Role!): AlbumMember!
+}
+
+# Subscriptions (for real-time updates)
+type Subscription {
+    photoAdded(albumId: ID!): Photo!
+    commentAdded(photoId: ID!): Comment!
+    albumUpdated(albumId: ID!): Album!
+} 

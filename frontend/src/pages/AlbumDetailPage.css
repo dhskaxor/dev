@@ -1,0 +1,1389 @@
+/* 앨범 상세 페이지 기본 스타일 */
+.album-detail-page {
+  padding-top: 80px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.album-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+}
+
+/* 앨범 헤더 */
+.album-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  color: white;
+}
+
+.header-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+}
+
+.album-icon {
+  font-size: 2.2rem;
+}
+
+.header-content p {
+  margin: 0;
+  color: white;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.album-toolbar {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+}
+
+.toolbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.album-stats {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.album-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.back-button {
+  color: white;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.map-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.map-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.album-nav {
+  margin-bottom: 0.75rem;
+}
+
+.back-button {
+  color: #666;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.back-button:hover {
+  color: #000;
+}
+
+.album-title-section {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.album-info h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #333;
+  flex: 1;
+}
+
+.map-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: #4caf50;
+  color: white;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
+.map-icon-button:hover {
+  background-color: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.album-description {
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.album-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.stat-item {
+  background: #f5f5f5;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #333;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  min-width: calc(50% - 5px);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.stat-item:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* 사진 그리드 */
+.photos-content {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-view {
+  margin-top: 0.5rem;
+}
+
+.timeline-view .date-section {
+  margin-bottom: 1.5rem;
+}
+
+.date-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.date-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.photo-count {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 0.75rem;
+}
+
+.photo-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.photo-item:hover {
+  transform: scale(1.02);
+}
+
+.photo-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+}
+
+.photo-title {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.photo-location {
+  font-size: 1.2rem;
+}
+
+/* 빈 상태 */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state h2 {
+  margin: 0 0 0.5rem;
+  color: #333;
+}
+
+.empty-state p {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+
+
+.photo-metadata {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.photo-metadata p {
+  margin: 10px 0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+
+.photo-metadata p span {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* 댓글 섹션 */
+.comments-section {
+  margin: 24px 0 0 0;
+  border-top: 1px solid #eee;
+  padding: 20px 0 0 0;
+}
+
+.comments-loading,
+.no-comments {
+  text-align: center;
+  padding: 24px;
+  color: #666;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.no-comments svg {
+  color: #999;
+  font-size: 2rem;
+}
+
+.comments-list {
+  margin-bottom: 20px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.comment-item {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  max-width: 90%;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.comment-item.own-comment {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  margin-left: auto;
+  margin-right: 8px;
+  border-bottom-right-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.comment-item.other-comment {
+  background: #f8f9fa;
+  color: #2c3e50;
+  margin-right: 8px;
+  border-bottom-left-radius: 6px;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.comment-item.own-comment .comment-author {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.comment-item.other-comment .comment-author {
+  font-weight: 600;
+  color: #34495e;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-item.own-comment .comment-date {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.comment-item.other-comment .comment-date {
+  color: #7f8c8d;
+  font-size: 0.8rem;
+}
+
+.comment-text {
+  line-height: 1.4;
+  word-break: break-word;
+  margin: 0;
+}
+
+.comment-item.own-comment .comment-text {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.comment-item.other-comment .comment-text {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+
+
+
+
+
+
+/* 로딩 상태 */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  text-align: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 1rem;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #2196f3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 에러 상태 */
+.error-container {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.error-container h2 {
+  color: #f44336;
+  margin: 0 0 1rem;
+}
+
+.error-container p {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  color: #2196f3;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 기존의 upload-button 스타일 제거 */
+.upload-button {
+  display: none;
+}
+
+/* 사진 모달 스타일 - 완전히 새로 작성 */
+.photo-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  /* 부모 스크롤 영향 완전 차단 */
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  inset: 0 !important;
+  isolation: isolate;
+  contain: layout style paint;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.modal-content {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: white;
+  /* 전체 모달 스크롤 활성화 */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: block; /* flex에서 block으로 변경 */
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  /* 스크롤 강화 */
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  touch-action: pan-y;
+  /* 부모 스크롤 영향 완전 차단 */
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  inset: 0 !important;
+  z-index: 1000000;
+  isolation: isolate;
+  contain: layout style paint;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+.modal-image-container {
+  width: 100%;
+  /* 고정 높이 제거, 자동 크기 조정 */
+  min-height: 50vh;
+  max-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-info {
+  padding: 24px;
+  background: white;
+  /* 고정 높이 제거, 자동 크기 조정 */
+  min-height: 50vh; /* 최소 높이 설정으로 스크롤 활성화 */
+  overflow: visible; /* 개별 스크롤 제거 */
+  display: block; /* flex에서 block으로 변경 */
+}
+
+.modal-title {
+  margin: 0 0 16px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  word-break: break-word;
+}
+
+.modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.detail-icon {
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+  }
+
+  .modal-image-container {
+    min-height: 40vh;
+    max-height: 70vh;
+  }
+
+  .modal-info {
+    padding: 16px;
+    /* 개별 스크롤 제거, 통합 스크롤 사용 */
+    overflow: visible;
+    min-height: 40vh; /* 태블릿에서 최소 높이 */
+  }
+
+  .modal-title {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+
+  .detail-item {
+    font-size: 0.95rem;
+    gap: 10px;
+  }
+
+  .detail-icon {
+    font-size: 1.1rem;
+    width: 18px;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    top: 12px;
+    right: 12px;
+  }
+  .album-detail-page {
+    padding: 0.5rem;
+    padding-top: 80px;
+  }
+  
+  .album-header {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .album-title-section {
+    gap: 0.5rem;
+  }
+  
+  .album-info h1 {
+    font-size: 1.5rem;
+  }
+  
+  .map-icon-button {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+  
+  .album-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    padding: 0 2px;
+    margin-top: 0.25rem;
+  }
+
+  .stat-item {
+    min-width: unset;
+    width: 100%;
+    font-size: 0.75rem;
+    padding: 6px 4px;
+  }
+  
+  .photos-content {
+    padding: 0.75rem;
+  }
+  
+  .timeline-view .date-section {
+    margin-bottom: 1rem;
+  }
+  
+  .date-header {
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .photos-grid {
+    gap: 0.5rem;
+  }
+
+
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+  }
+
+  .modal-image-container {
+    min-height: 35vh;
+    max-height: 65vh;
+  }
+
+  .modal-info {
+    padding: 12px;
+    /* 개별 스크롤 제거, 통합 스크롤 사용 */
+    overflow: visible;
+    min-height: 35vh; /* 모바일에서 최소 높이 */
+  }
+  
+  .comments-section {
+    padding-bottom: 120px; /* 모바일에서 더 큰 하단 여백 */
+    min-height: 40vh; /* 모바일에서 최소 높이 */
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .detail-item {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .detail-icon {
+    font-size: 1rem;
+    width: 16px;
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+  }
+  .album-detail-page {
+    padding: 0.25rem;
+    padding-top: 75px;
+  }
+  
+  .album-header {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .album-title-section {
+    gap: 0.25rem;
+  }
+  
+  .album-info h1 {
+    font-size: 1.2rem;
+  }
+  
+  .map-icon-button {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .album-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    padding: 0 1px;
+    margin-top: 0.25rem;
+  }
+
+  .stat-item {
+    min-width: unset;
+    width: 100%;
+    font-size: 0.7rem;
+    padding: 4px 2px;
+  }
+  
+  .photos-content {
+    padding: 0.5rem;
+  }
+  
+  .timeline-view .date-section {
+    margin-bottom: 0.75rem;
+  }
+  
+  .date-header {
+    gap: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+  
+  .photos-grid {
+    gap: 0.25rem;
+  }
+}
+
+/* 댓글 섹션 스타일 */
+.comments-section {
+  margin-top: 16px;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+  padding-bottom: 100px; /* 하단 여백 추가로 스크롤 공간 확보 */
+  /* flex 제거, 자동 크기 */
+  display: block;
+  min-height: 30vh; /* 최소 높이 설정 */
+  overflow: visible;
+}
+
+.comments-title {
+  margin: 0 0 16px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #333;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.comments-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 24px 16px;
+  color: #999;
+  font-size: 0.9rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  font-style: italic;
+}
+
+.comments-list {
+  /* 고정 크기 제거, 자연스러운 높이 */
+  overflow: visible; /* 개별 스크롤 제거 */
+  padding: 8px 4px;
+  margin-bottom: 12px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  /* 모든 댓글 표시 */
+  min-height: auto;
+  max-height: none;
+}
+
+/* 모달 전체 스크롤바 스타일 */
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: #0056b3;
+}
+
+.comments-list::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.comment-item {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 80%;
+  position: relative;
+  word-wrap: break-word;
+  animation: slideInUp 0.3s ease-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  clear: both;
+  /* 스크롤 안정화 */
+  display: block;
+  width: fit-content;
+}
+
+.comment-item.own-comment {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  margin-left: auto;
+  margin-right: 8px;
+  border-bottom-right-radius: 6px;
+  float: right;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.comment-item.other-comment {
+  background: #f8f9fa;
+  color: #2c3e50;
+  margin-right: auto;
+  margin-left: 8px;
+  border-bottom-left-radius: 6px;
+  border: 1px solid #dee2e6;
+  float: left;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.comment-author {
+  font-weight: 600;
+}
+
+.comment-item.own-comment .comment-author {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.comment-item.other-comment .comment-author {
+  color: #34495e;
+  font-weight: 600;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.comment-date {
+  font-size: 0.75rem;
+}
+
+.comment-item.own-comment .comment-date {
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.comment-item.other-comment .comment-date {
+  color: #7f8c8d;
+}
+
+.comment-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-break: break-word;
+  margin: 0;
+  font-weight: 400;
+}
+
+.comment-item.own-comment .comment-text {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.comment-item.other-comment .comment-text {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.delete-comment {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comment-item.own-comment .delete-comment {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.comment-item.other-comment .delete-comment {
+  color: #95a5a6;
+}
+
+.delete-comment:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.comment-item.other-comment .delete-comment:hover {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+/* 기존 댓글 폼 스타일 제거됨 - 플로팅 버튼으로 대체 */
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 플로팅 댓글 버튼 - 뷰포트에 완전히 고정 */
+.floating-comment-btn {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #ff6b35, #f7931e);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1000002 !important; /* 모든 요소보다 위에 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 플로팅 효과 강화 */
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+  /* 뷰포트 고정 강화 */
+  margin: 0 !important;
+  padding: 0 !important;
+  inset: auto 20px 20px auto !important;
+}
+
+.floating-comment-btn:hover {
+  background: linear-gradient(45deg, #e55a2b, #d67d1e);
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6);
+}
+
+.floating-comment-btn:active {
+  transform: scale(0.9) translateY(0px);
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+/* 플로팅 댓글 입력창 - 뷰포트에 완전히 고정 */
+.floating-comment-form {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  right: 20px !important;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 16px;
+  z-index: 1000003 !important; /* 댓글 버튼보다도 위에 */
+  /* 폼 안정성 강화 */
+  pointer-events: auto;
+  will-change: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  /* 렌더링 안정화 */
+  contain: layout style paint;
+  isolation: isolate;
+  /* 플로팅 스타일 */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  animation: slideUpFadeIn 0.3s ease-out;
+  /* 뷰포트 고정 강화 */
+  margin: 0 !important;
+  inset: auto 20px 20px 20px !important;
+}
+
+.floating-form-container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.floating-comment-input {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  min-height: 44px;
+  max-height: 120px;
+  box-sizing: border-box;
+  /* 포커스 안정화 */
+  scroll-margin: 0;
+  scroll-padding: 0;
+  touch-action: manipulation;
+  /* 입력창 안정성 강화 */
+  position: relative;
+  z-index: 1;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-appearance: none;
+  appearance: none;
+  /* 깜빡임 방지 */
+  will-change: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  /* 입력 안정화 */
+  contain: layout style;
+  isolation: isolate;
+  /* 커서 안정화 */
+  caret-color: #007bff;
+  text-rendering: optimizeSpeed;
+}
+
+.floating-comment-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.floating-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cancel-btn {
+  background: #f8f9fa;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  padding: 8px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+  min-width: 50px;
+}
+
+.cancel-btn:hover {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.submit-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+  min-width: 50px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .floating-comment-btn {
+    bottom: 16px !important;
+    right: 16px !important;
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+    /* 모바일에서 터치 친화적 */
+    box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35);
+    /* 모바일 뷰포트 고정 */
+    inset: auto 16px 16px auto !important;
+  }
+  
+  .floating-comment-btn:hover {
+    transform: scale(1.1) translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.45);
+  }
+  
+  .floating-comment-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.25);
+  }
+  
+  .floating-comment-form {
+    padding: 12px;
+    /* 모바일에서도 플로팅 유지 */
+    bottom: 16px !important;
+    left: 16px !important;
+    right: 16px !important;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+    /* 모바일 뷰포트 고정 */
+    inset: auto 16px 16px 16px !important;
+  }
+  
+  .floating-comment-input {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+    min-height: 40px;
+    /* 모바일 포커스 안정화 */
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  
+  .floating-form-container {
+    gap: 8px;
+  }
+  
+  .floating-form-actions {
+    gap: 4px;
+  }
+  
+  .cancel-btn,
+  .submit-btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    min-width: 40px;
+  }
+
+  /* 모바일 댓글 스타일 */
+  .comments-list {
+    /* 개별 스크롤 제거, 자연스러운 높이 */
+    max-height: none;
+    padding: 6px;
+    overflow: visible;
+  }
+
+  .comment-item {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    max-width: 85%;
+  }
+
+  .comment-text {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .comment-header {
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+
+  .comments-title {
+    font-size: 1rem;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+  }
+}
+
+/* 모바일 반응형 스타일 통일 */
+@media (max-width: 480px) {
+  .album-detail-page {
+    padding-top: 65px;
+  }
+
+  .album-detail-container {
+    padding: 0 0.25rem;
+  }
+
+  .album-header {
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .header-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .album-icon {
+    font-size: 1.4rem;
+  }
+
+  .album-toolbar {
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .toolbar-content {
+    gap: 0.5rem;
+    min-height: 2rem;
+  }
+
+  .album-stats {
+    font-size: 0.8rem;
+    height: 2rem;
+    padding: 0.25rem 0;
+  }
+
+  .album-actions {
+    gap: 0.5rem;
+  }
+
+  .back-button,
+  .map-button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+} 

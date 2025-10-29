@@ -1,0 +1,66 @@
+.photo-map-container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  /* 모바일 터치 이벤트 최적화 */
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  /* 터치 스크롤 최적화 */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.photo-map-container .gm-style {
+  border-radius: 8px;
+}
+
+/* 줌 레벨 표시 텍스트만 숨기기 (컨트롤은 유지) */
+.photo-map-container .gm-style .gm-style-cc {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 레벨 숫자 텍스트만 숨기기 */
+.photo-map-container .gm-style .gm-style-cc div,
+.photo-map-container .gm-style .gm-style-cc span,
+.photo-map-container .gm-style .gm-style-cc a {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.photo-map-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 1;
+}
+
+.photo-map-error {
+  padding: 20px;
+  text-align: center;
+  background-color: #f8d7da;
+  color: #721c24;
+  border-radius: 8px;
+}
+
+.photo-map-error h3 {
+  margin: 0 0 10px;
+}
+
+.photo-map-error p {
+  margin: 0;
+} 

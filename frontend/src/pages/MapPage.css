@@ -1,0 +1,1885 @@
+.map-page {
+  padding-top: 80px;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  will-change: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-container {
+  max-width: 1200px;
+  margin: 0;
+  padding: 0 0.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-header {
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.header-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: white;
+}
+
+.map-icon {
+  font-size: 2.2rem;
+}
+
+.header-content p {
+  margin: 0;
+  color: white;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.map-toolbar {
+  margin-bottom: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  flex-shrink: 0;
+}
+
+.toolbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.map-stats {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.filter-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.album-select, .date-select {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 0.9rem;
+}
+
+.album-select option, .date-select option {
+  background: #333;
+  color: white;
+}
+
+.map-content {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  flex: 1;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 1;
+  isolation: isolate;
+  min-height: 0;
+}
+
+/* Google Maps 기본 컨테이너 스타일 */
+.map-content > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+}
+
+/* Google Maps 캔버스 스타일 */
+.map-content canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+}
+
+/* Google Maps 메인 컨테이너 */
+.map-content [data-testid="google-map"] {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+}
+
+/* Google Maps 내부 모든 요소들 강제 적용 */
+.map-content [data-testid="google-map"] > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+}
+
+/* Google Maps 스타일 컨테이너 */
+.map-content .gm-style {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+}
+
+/* Google Maps 내부 모든 div 요소들 */
+  .map-content .gm-style > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  
+  /* 모바일에서도 Google Maps 특정 클래스들 강제 적용 */
+  .map-content .gm-style-moc,
+  .map-content .gm-style-pbc,
+  .map-content .gm-style-pbt,
+  .map-content .gm-style-pbb,
+  .map-content .gm-style-pbl,
+  .map-content .gm-style-pbr {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .map-content .gm-style-moc {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+  }
+  
+  .map-content .gm-style * {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .map-content .gm-control-active,
+  .map-content .gm-svpc,
+  .map-content .gm-style-pbc {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+  }
+  
+  /* 모바일에서도 Google Maps 하단 영역 강제 표시 */
+  .map-content .gm-style-pbb {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+  }
+  
+  .map-content .gm-style-pbb > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .map-content .gm-style > div > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .map-content .gm-style-moc > div > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  .map-content .gm-style div {
+    min-height: 100% !important;
+    max-height: none !important;
+  }
+
+/* Google Maps 특정 클래스들 강제 적용 */
+.map-content .gm-style-moc,
+.map-content .gm-style-pbc,
+.map-content .gm-style-pbt,
+.map-content .gm-style-pbb,
+.map-content .gm-style-pbl,
+.map-content .gm-style-pbr {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 메인 맵 영역 */
+.map-content .gm-style-moc {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+/* Google Maps 내부 모든 요소들에 대해 가시성 보장 */
+.map-content .gm-style * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 컨트롤 요소들 보장 */
+.map-content .gm-control-active,
+.map-content .gm-svpc,
+.map-content .gm-style-pbc {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+/* Google Maps 맵 타일과 이미지 요소들 보장 */
+.map-content .gm-style img {
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Google Maps 맵 타일 컨테이너 */
+.map-content .gm-style-moc > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 맵 타일들 */
+.map-content .gm-style-moc canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 하단 영역 강제 표시 */
+.map-content .gm-style-pbb {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1 !important;
+}
+
+/* Google Maps 하단 패딩 영역 */
+.map-content .gm-style-pbb > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 전체 맵 영역 강제 적용 */
+.map-content .gm-style > div > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 맵 타일 레이어 */
+.map-content .gm-style-moc > div > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Google Maps 모든 내부 요소들에 대해 높이 보장 */
+.map-content .gm-style div {
+  min-height: 100% !important;
+  max-height: none !important;
+}
+  
+  /* 모바일에서도 Google Maps 높이 강제 적용 */
+  .map-content .gm-style-moc,
+  .map-content .gm-style-pbc,
+  .map-content .gm-style-pbt,
+  .map-content .gm-style-pbb,
+  .map-content .gm-style-pbl,
+  .map-content .gm-style-pbr {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+  }
+  
+  .map-content .gm-style-moc {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+  }
+  
+  .map-content * {
+    box-sizing: border-box !important;
+  }
+  
+  .map-content .gm-style > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+  }
+  
+  .map-content > div:first-child {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+
+/* Google Maps 높이 강제 적용 - 더 구체적인 선택자들 */
+.map-content .gm-style-moc,
+.map-content .gm-style-pbc,
+.map-content .gm-style-pbt,
+.map-content .gm-style-pbb,
+.map-content .gm-style-pbl,
+.map-content .gm-style-pbr,
+.map-content .gm-style-pbc,
+.map-content .gm-style-pbt,
+.map-content .gm-style-pbb,
+.map-content .gm-style-pbl,
+.map-content .gm-style-pbr {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+}
+
+/* Google Maps 메인 맵 영역 강제 적용 */
+.map-content .gm-style-moc {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Google Maps 내부 모든 요소들에 대해 높이 강제 적용 */
+.map-content * {
+  box-sizing: border-box !important;
+}
+
+/* Google Maps 스타일 요소들만 선택적으로 적용 */
+.map-content .gm-style > div {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+}
+
+/* Google Maps 컨테이너 자체의 높이 강제 적용 */
+.map-content > div:first-child {
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  display: block !important;
+}
+
+
+
+/* 전체 화면 버튼 */
+.fullscreen-button {
+  position: absolute;
+  top: 15px;
+  right: 65px;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 중앙으로 가기 버튼 */
+.center-button {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.center-button:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.center-button:active {
+  transform: scale(0.95);
+}
+
+.center-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.center-button:disabled:hover {
+  transform: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fullscreen-button:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.fullscreen-button:active {
+  transform: scale(0.95);
+}
+
+/* 전체 화면 모드에서 버튼 위치 조정 */
+.map-container.fullscreen .fullscreen-button {
+  top: 20px;
+  right: 70px;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+}
+
+.map-container.fullscreen .center-button {
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+}
+
+/* 전체 화면 모드에서 페이지 레이아웃 강제 조정 */
+.map-page.fullscreen {
+  background: #000 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  z-index: 9999 !important;
+}
+
+/* 전체 화면 모드에서 모든 상단 요소 숨기기 */
+.map-page.fullscreen .map-header,
+.map-page.fullscreen .map-toolbar,
+.map-page.fullscreen .header-content,
+.map-page.fullscreen .toolbar-content,
+.map-page.fullscreen .map-stats,
+.map-page.fullscreen .filter-container,
+.map-page.fullscreen .map-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 전체 화면 모드에서 지도 컨테이너가 정확히 화면 전체를 차지하도록 */
+.map-page.fullscreen .map-container {
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+.map-page.fullscreen .map-content {
+  height: 100vh !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+}
+
+/* Google Maps InfoWindow 스타일 */
+.gm-style .gm-style-iw-c {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+  z-index: 1001 !important;
+  max-width: 350px !important;
+  min-width: 280px !important;
+  width: auto !important;
+}
+
+.gm-style .gm-style-iw-d {
+  overflow: visible !important;
+  border-radius: 12px !important;
+  max-width: 350px !important;
+  min-width: 280px !important;
+  max-height: none !important;
+  width: auto !important;
+}
+
+/* InfoWindow 표시 보장 */
+.gm-style .gm-style-iw {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1001 !important;
+  width: auto !important;
+}
+
+.gm-style .gm-style-iw > div {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: auto !important;
+}
+
+/* 전체 화면 모드에서도 InfoWindow 표시 보장 */
+.map-page.fullscreen .gm-style .gm-style-iw {
+  z-index: 10001 !important;
+}
+
+.map-page.fullscreen .gm-style .gm-style-iw-c {
+  z-index: 10001 !important;
+}
+
+
+
+/* 지도 확대/축소 시 텍스트 숨기기 */
+.gm-style .gm-style-cc,
+.gm-style .gm-style-cc div,
+.gm-style .gm-style-cc span,
+.gm-style .gm-style-cc a {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 레벨 표시 텍스트 숨기기 */
+.gm-style .gm-style-moc,
+.gm-style .gm-style-moc div,
+.gm-style .gm-style-moc span {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 컨트롤 관련 텍스트 숨기기 */
+.gm-style .gm-control-active,
+.gm-style .gm-control-active div,
+.gm-style .gm-control-active span {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 버튼의 텍스트 숨기기 */
+.gm-style .gm-bundled-control,
+.gm-style .gm-bundled-control div,
+.gm-style .gm-bundled-control span {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 레벨 표시기 숨기기 (InfoWindow는 제외) */
+.gm-style .gm-style-moc,
+.gm-style .gm-style-moc div,
+.gm-style .gm-style-moc span {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 관련 모든 텍스트 숨기기 */
+.gm-style [aria-label*="zoom"],
+.gm-style [aria-label*="Zoom"],
+.gm-style [title*="zoom"],
+.gm-style [title*="Zoom"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 레벨 숫자 숨기기 */
+.gm-style .gm-style-cc,
+.gm-style .gm-style-cc div,
+.gm-style .gm-style-cc span {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.location-info {
+  padding: 8px 10px;
+  background: white;
+  border-radius: 12px 12px 0 0;
+  position: relative;
+  box-sizing: border-box;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.location-info p {
+  margin: 0;
+  padding: 2px 0;
+  color: #333;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-info p span {
+  font-size: 1rem;
+  color: #666;
+}
+
+.location-info p span:first-child {
+  margin-right: 8px;
+}
+
+.location-info .coordinates {
+  font-size: 0.85rem;
+  color: #666;
+  margin-left: 24px;
+  font-family: monospace;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 6px 6px 6px;
+  align-items: start;
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.photo-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.photo-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.photo-grid::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 3px;
+}
+
+.photo-grid .photo-item {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  background-color: transparent;
+  border: none;
+  display: block;
+  padding: 2px;
+}
+
+.photo-grid .photo-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.photo-grid .photo-item:active {
+  transform: scale(0.98);
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .gm-style .gm-style-iw-c {
+    max-width: 300px !important;
+  }
+
+  .gm-style .gm-style-iw-d {
+    max-height: none !important;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    max-height: 300px;
+    padding: 0 4px 4px 4px;
+  }
+
+  .photo-grid .photo-item {
+    height: 140px;
+  }
+
+  .location-info {
+    padding: 6px 8px;
+  }
+
+  .location-info {
+    padding: 6px;
+  }
+
+  .location-info p {
+    font-size: 0.85rem;
+  }
+
+  .location-info p span {
+    font-size: 0.95rem;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    margin-top: 4px;
+  }
+}
+
+/* InfoWindow 기본 닫기 버튼 숨기기 */
+.gm-ui-hover-effect {
+  display: none !important;
+}
+
+/* 커스텀 닫기 버튼 */
+.close-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  color: #666;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.close-button:hover {
+  background: white;
+  color: #333;
+  transform: scale(1.1);
+}
+
+/* 사진 모달 - 앨범 페이지와 동일한 스타일 */
+.photo-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  z-index: 999999 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  will-change: auto !important;
+  background: rgba(255, 255, 255, 0.01) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.modal-content {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: white;
+  /* 전체 모달 스크롤 활성화 */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: block; /* flex에서 block으로 변경 */
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  /* 스크롤 강화 */
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  touch-action: pan-y;
+  /* 부모 스크롤 영향 완전 차단 */
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  inset: 0 !important;
+  z-index: 1000000;
+  isolation: isolate;
+  contain: layout style paint;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+.modal-image-container {
+  width: 100%;
+  /* 고정 높이 제거, 자동 크기 조정 */
+  min-height: 50vh;
+  max-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-info {
+  padding: 24px;
+  background: white;
+  /* 고정 높이 제거, 자동 크기 조정 */
+  min-height: 50vh; /* 최소 높이 설정으로 스크롤 활성화 */
+  overflow: visible; /* 개별 스크롤 제거 */
+  display: block; /* flex에서 block으로 변경 */
+}
+
+.modal-title {
+  margin: 0 0 16px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  word-break: break-word;
+}
+
+.modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.detail-icon {
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.close-button:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-image {
+  width: 100%;
+  height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-info {
+  padding: 20px;
+  background: white;
+  flex: 1;
+  overflow: visible;
+}
+
+.modal-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.modal-info p {
+  margin: 8px 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.photo-metadata {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.photo-metadata p {
+  margin: 8px 0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.photo-metadata p span {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* 댓글 섹션 */
+.comments-section {
+  margin: 24px 0 0 0;
+  border-top: 1px solid #eee;
+  padding: 20px 0 0 0;
+}
+
+.comments-title {
+  margin: 0 0 16px 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.comments-loading,
+.no-comments {
+  text-align: center;
+  padding: 24px;
+  color: #666;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.spinner-small {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #ff6b35;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.no-comments svg {
+  color: #999;
+  font-size: 2rem;
+}
+
+.comments-list {
+  margin-bottom: 20px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.comment-item {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 20px;
+  max-width: 90%;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.comment-item.own-comment {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  margin-left: auto;
+  margin-right: 8px;
+  border-bottom-right-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.comment-item.other-comment {
+  background: #f8f9fa;
+  color: #2c3e50;
+  margin-right: 8px;
+  border-bottom-left-radius: 6px;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.comment-item.own-comment .comment-author {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.comment-item.other-comment .comment-author {
+  font-weight: 600;
+  color: #34495e;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-item.own-comment .comment-date {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.comment-item.other-comment .comment-date {
+  color: #7f8c8d;
+  font-size: 0.8rem;
+}
+
+.comment-text {
+  line-height: 1.4;
+  word-break: break-word;
+  margin: 0;
+}
+
+/* 플로팅 댓글 버튼 */
+.floating-comment-btn {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #ff6b35, #f7931e);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1000002 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+  margin: 0 !important;
+  padding: 0 !important;
+  inset: auto 20px 20px auto !important;
+}
+
+.floating-comment-btn:hover {
+  background: linear-gradient(45deg, #e55a2b, #d67d1e);
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6);
+}
+
+.floating-comment-btn:active {
+  transform: scale(0.9) translateY(0px);
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+/* 플로팅 댓글 입력창 */
+.comment-form-wrapper {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 20px !important;
+  right: 20px !important;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 16px;
+  z-index: 1000003 !important;
+  pointer-events: auto;
+  will-change: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  contain: layout style paint;
+  isolation: isolate;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  margin: 0 !important;
+  inset: auto 20px 20px 20px !important;
+}
+
+.comment-form-container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.comment-input {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  min-height: 44px;
+  max-height: 120px;
+  box-sizing: border-box;
+  scroll-margin: 0;
+  scroll-padding: 0;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 1;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-appearance: none;
+  appearance: none;
+  will-change: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.comment-input:focus {
+  border-color: #ff6b35;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+.comment-submit {
+  background: linear-gradient(45deg, #ff6b35, #f7931e);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-width: 60px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+}
+
+.comment-submit:hover {
+  background: linear-gradient(45deg, #e55a2b, #d67d1e);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+}
+
+.comment-submit:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(255, 107, 53, 0.3);
+}
+
+.comments-loading,
+.no-comments {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.no-comments svg {
+  color: #999;
+}
+
+.comments-list {
+  margin-bottom: 16px;
+  overflow: visible;
+}
+
+.comment-item {
+  margin-bottom: 8px;
+  padding: 8px 8px;
+  border-radius: 18px;
+  max-width: 95%;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.comment-item.own-comment {
+  background: #007bff;
+  color: white;
+  margin-left: auto;
+  margin-right: 3px;
+  border-bottom-right-radius: 4px;
+}
+
+.comment-item.other-comment {
+  background: #f1f3f4;
+  color: #333;
+  margin-right: 5px;
+  border-bottom-left-radius: 4px;
+}
+
+.comment-item.other-comment .comment-author {
+  font-weight: 600;
+  color: #333;
+}
+
+.comment-item.other-comment .comment-date {
+  color: #666;
+}
+
+.comment-item.other-comment .comment-text {
+  color: #333;
+}
+
+.comment-item.other-comment .delete-comment {
+  color: #666;
+}
+
+.comment-item.other-comment .delete-comment:hover {
+  color: #333;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+
+.comment-item.own-comment .comment-author {
+  font-weight: 600;
+}
+
+.comment-item.other-comment .comment-author {
+  font-weight: 600;
+}
+
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comment-item.own-comment .comment-date {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.comment-item.other-comment .comment-date {
+  color: #666;
+}
+
+.comment-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.comment-item.own-comment .comment-text {
+  color: white;
+}
+
+.comment-item.other-comment .comment-text {
+  color: #333;
+}
+
+.comment-form-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 16px;
+  border-top: 1px solid #eee;
+  z-index: 1001;
+}
+
+.comment-form {
+  width: 100%;
+}
+
+.comment-form-container {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.comment-input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.comment-input:focus {
+  border-color: #007bff;
+}
+
+.comment-submit {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.comment-submit:hover {
+  background: #0056b3;
+}
+
+@media (max-width: 768px) {
+  .comment-form-wrapper {
+    padding: 12px;
+  }
+
+  .comment-input {
+    font-size: 0.85rem;
+    padding: 10px 14px;
+  }
+
+  .comment-submit {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+.delete-comment {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comment-item.own-comment .delete-comment {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.comment-item.other-comment .delete-comment {
+  color: #666;
+}
+
+.delete-comment:hover,
+.comment-item.own-comment .delete-comment:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.comment-item.other-comment .delete-comment:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #333;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .delete-comment {
+    opacity: 1;
+  }
+
+  .delete-comment:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .comment-item.own-comment .delete-comment:active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .comment-item.other-comment .delete-comment:active {
+    background: rgba(0, 0, 0, 0.05);
+    color: #333;
+  }
+}
+
+.floating-close-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  z-index: 1002;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.floating-close-button:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.1);
+}
+
+.floating-close-button:active {
+  transform: scale(0.95);
+}
+
+.floating-comment-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  z-index: 1002;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.floating-comment-button:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+}
+
+.floating-comment-button:active {
+  transform: scale(0.95);
+}
+
+/* 통일된 플로팅 버튼 스타일 - floating-comment-btn과 동일 */
+.unified-fab {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 60px !important;
+  height: 60px !important;
+  background: linear-gradient(45deg, #ff6b35, #f7931e) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 50% !important;
+  font-size: 1.3rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4) !important;
+  transition: all 0.3s ease !important;
+  z-index: 1002 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: translateZ(0) !important;
+  will-change: transform, box-shadow !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  inset: auto 20px 20px auto !important;
+  text-decoration: none !important;
+  outline: none !important;
+  font-family: inherit !important;
+}
+
+.unified-fab:hover {
+  background: linear-gradient(45deg, #e55a2b, #d67d1e) !important;
+  transform: scale(1.15) translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.6) !important;
+}
+
+.unified-fab:active {
+  transform: scale(0.9) translateY(0px) !important;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3) !important;
+}
+
+@media (max-width: 768px) {
+  .floating-close-button {
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+
+  .floating-comment-button {
+    bottom: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+
+  .unified-fab {
+    bottom: 16px !important;
+    right: 16px !important;
+    width: 56px !important;
+    height: 56px !important;
+    font-size: 1.3rem !important;
+    box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35) !important;
+    inset: auto 16px 16px auto !important;
+  }
+  
+  .unified-fab:hover {
+    transform: scale(1.1) translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.45) !important;
+  }
+  
+  .unified-fab:active {
+    transform: scale(0.95) !important;
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.25) !important;
+  }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .map-page {
+    padding-top: 74px;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .map-header h1 {
+    font-size: 2rem;
+  }
+  
+  .map-header p {
+    font-size: 1rem;
+  }
+  
+  .map-stats {
+    gap: 15px;
+  }
+  
+  .stat-item {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+  
+  .map-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .map-content {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* 모바일에서 버튼 크기 조정 */
+  .fullscreen-button {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    top: 10px;
+    right: 55px;
+  }
+
+  .center-button {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    top: 10px;
+    right: 10px;
+  }
+
+  .map-page.fullscreen .fullscreen-button {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    top: 15px;
+    right: 65px;
+  }
+
+  .map-page.fullscreen .center-button {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    top: 15px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-page {
+    padding-top: 65px;
+  }
+
+  .map-container {
+    padding: 0 0.25rem;
+  }
+
+  .map-header {
+    margin-bottom: 10px;
+    padding: 15px;
+  }
+  
+  .map-toolbar {
+    margin-bottom: 10px;
+    padding: 10px;
+  }
+
+  .map-header {
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .header-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .map-icon {
+    font-size: 1.4rem;
+  }
+
+  .map-toolbar {
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .toolbar-content {
+    gap: 0.5rem;
+    min-height: 2rem;
+  }
+
+  .map-stats {
+    font-size: 0.8rem;
+    height: 2rem;
+    padding: 0.25rem 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .map-content {
+    padding: 0;
+  }
+  
+  /* 모바일에서도 Google Maps 강제 적용 */
+  .map-content > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  
+  .map-content canvas {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  
+  .map-content [data-testid="google-map"] {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  
+  .map-content [data-testid="google-map"] > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  
+  .map-content .gm-style {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+  
+  .map-content .gm-style > div {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    display: block !important;
+  }
+}
+
+/* 줌 레벨 표시 텍스트만 숨기기 (컨트롤은 유지) */
+.gm-style .gm-style-cc {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* 줌 레벨 숫자 텍스트만 숨기기 */
+.gm-style .gm-style-cc div,
+.gm-style .gm-style-cc span,
+.gm-style .gm-style-cc a {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+} 

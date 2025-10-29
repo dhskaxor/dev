@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg14
+    container_name: photo_diary_db
+    environment:
+      POSTGRES_DB: photo_diary_db
+      POSTGRES_USER: photo_diary_user
+      POSTGRES_PASSWORD: photo_diary_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/main/resources/db/migration:/docker-entrypoint-initdb.d
+    networks:
+      - photo_diary_network
+
+  backend:
+    build: ./backend
+    container_name: photo_diary_backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/photo_diary_db
+      - SPRING_DATASOURCE_USERNAME=photo_diary_user
+      - SPRING_DATASOURCE_PASSWORD=photo_diary_pass
+      - JWT_SECRET=mySecretKey123456789012345678901234567890
+      - FILE_UPLOAD_DIR=./uploads
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - photo_diary_network
+
+  frontend:
+    build: ./frontend
+    container_name: photo_diary_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - REACT_APP_GRAPHQL_URL=http://localhost:8080/api/graphql
+    networks:
+      - photo_diary_network
+
+volumes:
+  postgres_data:
+
+networks:
+  photo_diary_network:
+    driver: bridge 
